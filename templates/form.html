@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} | Silonex{% endblock %}
+
+{% block content %}
+<div class="wrap">
+
+    <div class="card">
+        <h1>{{ heading }}</h1>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="btn" type="submit">
+                {{ button }}
+            </button>
+        </form>
+    </div>
+
+</div>
+{% endblock %}
