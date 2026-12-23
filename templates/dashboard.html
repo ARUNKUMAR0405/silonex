@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Silonex{% endblock %}
+
+{% block content %}
+<div class="wrap">
+
+    <div class="card">
+        <h1>Welcome, {{ request.user.username }}!</h1>
+        <p class="muted">Your Silonex Dashboard</p>
+
+        <p><strong>Account type:</strong> {{ profile.get_role_display }}</p>
+
+        {% if profile.skills %}
+            <p><strong>Skills:</strong> {{ profile.skills }}</p>
+        {% endif %}
+
+        {% if profile.bio %}
+            <p><strong>About:</strong> {{ profile.bio }}</p>
+        {% endif %}
+    </div>
+
+    {% if profile.role == "client" %}
+
+        <div class="card">
+            <h2>My Projects</h2>
+            <a class="btn" href="{% url 'post_job' %}">+ Post a Project</a>
+
+            {% for job in my_jobs %}
+                <div class="card">
+                    <h3>{{ job.title }}</h3>
+                    <p>{{ job.category }}</p>
+                    <p>Budget: {% if job.budget %}₹{{ job.budget }}{% else %}Negotiable{% endif %}</p>
+                    <p>Status: {% if job.is_open %}Open{% else %}Closed{% endif %}</p>
+                </div>
+            {% empty %}
+                <p class="muted">You have not posted any projects yet.</p>
+            {% endfor %}
+        </div>
+
+        <div class="card">
+            <h2>Applications Received</h2>
+
+            {% for application in received %}
+                <div class="card">
+                    <h3>{{ application.job.title }}</h3>
+                    <p>Freelancer: {{ application.freelancer.username }}</p>
+                    <p>{{ application.message }}</p>
+                </div>
+            {% empty %}
+                <p class="muted">No applications received yet.</p>
+            {% endfor %}
+        </div>
+
+    {% else %}
+
+        <div class="card">
+            <h2>My Applications</h2>
+
+            {% for application in applications %}
+                <div class="card">
+                    <h3>{{ application.job.title }}</h3>
+                    <p>{{ application.message }}</p>
+                    <p class="muted">Applied on: {{ application.created_at|date:"d M Y" }}</p>
+                </div>
+            {% empty %}
+                <p class="muted">You have not applied to any projects yet.</p>
+            {% endfor %}
+        </div>
+
+        <div class="card">
+            <h2>Find More Projects</h2>
+            <a class="btn" href="{% url 'home' %}">Browse Projects</a>
+        </div>
+
+    {% endif %}
+
+</div>
+{% endblock %}
