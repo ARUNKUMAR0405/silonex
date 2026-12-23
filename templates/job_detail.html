@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }} | Silonex{% endblock %}
+
+{% block content %}
+<div class="wrap">
+
+    <div class="card">
+        <h1>{{ job.title }}</h1>
+
+        <p class="muted">
+            Category: {{ job.category }}
+        </p>
+
+        <p>
+            <strong>Posted by:</strong> {{ job.client.username }}
+        </p>
+
+        <p>
+            <strong>Budget:</strong>
+            {% if job.budget %}
+                ₹{{ job.budget }}
+            {% else %}
+                Negotiable
+            {% endif %}
+        </p>
+
+        <hr>
+
+        <h2>Project Description</h2>
+        <p>{{ job.description|linebreaks }}</p>
+
+        <p class="muted">
+            Posted on: {{ job.created_at|date:"d M Y" }}
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Apply for this Project</h2>
+
+        {% if applied %}
+            <p class="muted">
+                You have already applied for this project.
+            </p>
+
+        {% else %}
+            <form method="post">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button class="btn" type="submit">
+                    Submit Application
+                </button>
+            </form>
+        {% endif %}
+    </div>
+
+    <a class="btn secondary" href="{% url 'home' %}">
+        Back to Projects
+    </a>
+
+</div>
+{% endblock %}
