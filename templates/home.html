@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Silonex | Find Projects{% endblock %}
+
+{% block content %}
+<div class="wrap">
+
+    <div class="card">
+        <h1>Find the right talent. Build great projects.</h1>
+        <p class="muted">
+            Silonex connects freelancers and clients across India.
+        </p>
+
+        <a class="btn" href="{% url 'register' %}">Join Silonex</a>
+        <a class="btn secondary" href="{% url 'post_job' %}">Post a Project</a>
+    </div>
+
+    <div class="card">
+        <h2>Find Projects</h2>
+
+        <form method="get" action="/">
+            <label>Search projects</label>
+            <input
+                type="text"
+                name="q"
+                value="{{ q }}"
+                placeholder="Search by title, skill or category"
+            >
+            <br><br>
+            <button class="btn" type="submit">Search</button>
+        </form>
+    </div>
+
+    <h2>Latest Projects</h2>
+
+    {% for job in jobs %}
+        <div class="card">
+            <h3>{{ job.title }}</h3>
+
+            <p class="muted">
+                Category: {{ job.category }}
+            </p>
+
+            <p>{{ job.description|truncatewords:30 }}</p>
+
+            <p>
+                Budget:
+                {% if job.budget %}
+                    ₹{{ job.budget }}
+                {% else %}
+                    Negotiable
+                {% endif %}
+            </p>
+
+            <p class="muted">
+                Posted by {{ job.client.username }}
+            </p>
+
+            <a class="btn" href="{% url 'job_detail' job.pk %}">
+                View Project
+            </a>
+        </div>
+    {% empty %}
+        <div class="card">
+            <h3>No projects found</h3>
+            <p class="muted">
+                New projects will appear here when clients post them.
+            </p>
+        </div>
+    {% endfor %}
+
+</div>
+{% endblock %}
