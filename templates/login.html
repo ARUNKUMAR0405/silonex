@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Silonex{% endblock %}
+
+{% block content %}
+<div class="wrap">
+
+    <div class="card">
+        <h1>Welcome Back!</h1>
+        <p class="muted">Login to your Silonex account.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button class="btn" type="submit">
+                Login
+            </button>
+
+            <input type="hidden" name="next" value="{{ next }}">
+        </form>
+
+        <p class="muted">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create an account</a>
+        </p>
+    </div>
+
+</div>
+{% endblock %}
