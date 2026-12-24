@@ -3,6 +3,7 @@
 {% block title %}Dashboard | Silonex{% endblock %}
 
 {% block content %}
+
 <div class="wrap">
 
     <div class="card">
@@ -11,6 +12,18 @@
 
         <p><strong>Account type:</strong> {{ profile.get_role_display }}</p>
 
+        {% if profile.profile_photo %}
+            <p>
+                <img src="{{ profile.profile_photo }}"
+                     alt="Profile Photo"
+                     style="width:110px;height:110px;object-fit:cover;border-radius:50%;border:2px solid #9D4EDD;">
+            </p>
+        {% endif %}
+
+        {% if profile.location %}
+            <p><strong>Location:</strong> {{ profile.location }}</p>
+        {% endif %}
+
         {% if profile.skills %}
             <p><strong>Skills:</strong> {{ profile.skills }}</p>
         {% endif %}
@@ -18,6 +31,10 @@
         {% if profile.bio %}
             <p><strong>About:</strong> {{ profile.bio }}</p>
         {% endif %}
+
+        <a class="btn" href="{% url 'profile_settings' %}">
+            Edit Profile
+        </a>
     </div>
 
     {% if profile.role == "client" %}
@@ -76,4 +93,5 @@
     {% endif %}
 
 </div>
+
 {% endblock %}
