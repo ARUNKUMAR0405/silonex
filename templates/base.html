@@ -1,36 +1,85 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>{% block title %}Silonex{% endblock %}</title>
 
 <style>
 :root {
-    --blue: #3858d6;
-    --ink: #172033;
-    --muted: #687386;
-    --line: #e6eaf2;
+    --black: #0B0910;
+    --plum: #2A0E42;
+    --violet: #9D4EDD;
+    --ruby: #5C0A14;
+    --red: #FF1E38;
+
+    --text: #ffffff;
+    --muted: #c2b4ce;
+    --border: rgba(157, 78, 221, 0.28);
 }
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    background: #f5f7fc;
-    color: var(--ink);
-    font: 15px system-ui, Arial;
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--text);
+    font: 15px system-ui, Arial, sans-serif;
+    position: relative;
+    overflow-x: hidden;
 }
+
+/* BACKGROUND NEON WAVES */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(42, 14, 66, 0.85),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 85%,
+            rgba(92, 10, 20, 0.65),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(157, 78, 221, 0.10),
+            transparent 65%
+        );
+}
+
+/* HEADER */
 
 header {
-    background: white;
-    border-bottom: 1px solid var(--line);
+    background: rgba(11, 9, 16, 0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-.nav, main, footer {
-    max-width: 1050px;
+.nav,
+main,
+footer {
+    max-width: 1100px;
     margin: auto;
     padding: 16px 22px;
 }
@@ -39,64 +88,146 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 18px;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: 850;
-    color: var(--blue);
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--violet);
     text-decoration: none;
+    text-shadow: 0 0 18px rgba(157, 78, 221, 0.65);
 }
 
 .nav a {
     margin-left: 15px;
-    color: #46516a;
+    color: var(--muted);
     text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: var(--violet);
+}
+
+/* MAIN CONTENT */
+
+main {
+    min-height: 75vh;
 }
 
 .wrap {
-    max-width: 850px;
+    max-width: 900px;
     margin: 35px auto;
     padding: 0 20px;
 }
 
+/* CARDS */
+
 .card {
-    background: white;
-    border: 1px solid var(--line);
-    border-radius: 15px;
-    padding: 22px;
-    margin: 14px 0;
+    background: rgba(42, 14, 66, 0.28);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 16px 0;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.3),
+        0 0 15px rgba(157, 78, 221, 0.08);
+
+    transition: 0.3s ease;
 }
 
+.card:hover {
+    border-color: var(--violet);
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(157, 78, 221, 0.22);
+
+    transform: translateY(-3px);
+}
+
+/* BUTTONS */
+
 .btn {
-    background: var(--blue);
-    color: white;
-    border: 0;
-    border-radius: 9px;
-    padding: 11px 16px;
+    background: linear-gradient(
+        110deg,
+        var(--plum),
+        var(--violet)
+    );
+
+    color: var(--text);
+    border: 1px solid var(--violet);
+    border-radius: 10px;
+    padding: 11px 18px;
     text-decoration: none;
     display: inline-block;
-    font-weight: 700;
+    font-weight: 750;
     cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.55);
+    transform: translateY(-2px);
 }
 
 .btn.secondary {
-    background: #eef1ff;
-    color: var(--blue);
+    background: var(--ruby);
+    color: var(--text);
+    border-color: var(--red);
 }
 
-input, select, textarea {
+.btn.secondary:hover {
+    box-shadow: 0 0 18px rgba(255, 30, 56, 0.45);
+}
+
+/* FORMS */
+
+input,
+select,
+textarea {
     width: 100%;
-    padding: 11px;
-    border: 1px solid #dce2ed;
-    border-radius: 8px;
+    padding: 12px;
+    background: var(--black);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
     font: inherit;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--violet);
+    box-shadow: 0 0 12px rgba(157, 78, 221, 0.25);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
 }
 
 label {
     display: block;
     font-weight: 700;
-    margin: 12px 0 5px;
+    margin: 14px 0 6px;
+    color: var(--text);
+}
+
+select option {
+    background: var(--black);
+    color: var(--text);
+}
+
+/* TEXT */
+
+h1, h2, h3, h4 {
+    color: var(--text);
 }
 
 .muted {
@@ -106,28 +237,67 @@ label {
 .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: 16px;
 }
 
+/* MESSAGES */
+
 .msg {
-    padding: 12px;
-    background: #eaf8f0;
-    border-radius: 9px;
-    margin: 10px 0;
+    padding: 13px 16px;
+    background: rgba(42, 14, 66, 0.55);
+    border: 1px solid var(--violet);
+    border-radius: 10px;
+    margin: 12px 0;
+    color: var(--text);
 }
 
 .errorlist {
-    color: #b42318;
+    color: var(--red);
 }
 
-@media(max-width:650px) {
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    color: var(--muted);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 650px) {
+
+    .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .nav a {
+        margin-left: 0;
+        margin-right: 12px;
+        font-size: 13px;
+    }
+
+    .nav > div {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+    }
+
     .grid {
         grid-template-columns: 1fr;
     }
 
-    .nav a {
-        margin-left: 8px;
-        font-size: 13px;
+    .card {
+        padding: 18px;
+    }
+
+    .wrap {
+        margin: 22px auto;
     }
 }
 </style>
@@ -137,28 +307,36 @@ label {
 
 <header>
     <div class="nav">
+
         <a class="logo" href="/">Silonex.</a>
 
         <div>
             <a href="/">Find projects</a>
 
             {% if user.is_authenticated %}
+
                 <a href="{% url 'dashboard' %}">Dashboard</a>
 
-                <form method="post" action="{% url 'logout' %}" style="display:inline">
+                <form method="post"
+                      action="{% url 'logout' %}"
+                      style="display:inline">
                     {% csrf_token %}
                     <button class="btn secondary">Log out</button>
                 </form>
 
             {% else %}
+
                 <a href="{% url 'login' %}">Log in</a>
                 <a class="btn" href="{% url 'register' %}">Join</a>
+
             {% endif %}
         </div>
+
     </div>
 </header>
 
 <main>
+
     {% if messages %}
         {% for message in messages %}
             <div class="msg">{{ message }}</div>
@@ -167,6 +345,7 @@ label {
 
     {% block content %}
     {% endblock %}
+
 </main>
 
 <footer class="muted">
