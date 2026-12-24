@@ -3,71 +3,398 @@
 {% block title %}Silonex | Find Projects{% endblock %}
 
 {% block content %}
-<div class="wrap">
 
-    <div class="card">
-        <h1>Find the right talent. Build great projects.</h1>
-        <p class="muted">
-            Silonex connects freelancers and clients across India.
-        </p>
+<style>
+/* HOME PAGE */
 
-        <a class="btn" href="{% url 'register' %}">Join Silonex</a>
-        <a class="btn secondary" href="{% url 'post_job' %}">Post a Project</a>
-    </div>
+.home-wrap {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 22px;
+}
 
-    <div class="card">
-        <h2>Find Projects</h2>
+/* HERO */
 
-        <form method="get" action="/">
-            <label>Search projects</label>
-            <input
-                type="text"
-                name="q"
-                value="{{ q }}"
-                placeholder="Search by title, skill or category"
-            >
-            <br><br>
-            <button class="btn" type="submit">Search</button>
-        </form>
-    </div>
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 35px;
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse at 10% 20%, #2A0E42, transparent 55%),
+        radial-gradient(ellipse at 95% 100%, #5C0A14, transparent 45%),
+        #0B0910;
+    border: 1px solid rgba(157,78,221,.5);
+    box-shadow: 0 0 35px rgba(157,78,221,.12);
+    margin-bottom: 35px;
+}
 
-    <h2>Latest Projects</h2>
+.hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+}
 
-    {% for job in jobs %}
-        <div class="card">
-            <h3>{{ job.title }}</h3>
+.hero-tag {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid #9D4EDD;
+    border-radius: 30px;
+    color: #9D4EDD;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
 
-            <p class="muted">
-                Category: {{ job.category }}
-            </p>
+.hero h1 {
+    font-size: clamp(34px, 6vw, 58px);
+    line-height: 1.12;
+    margin: 0 0 20px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
 
-            <p>{{ job.description|truncatewords:30 }}</p>
+.hero h1 span {
+    color: #9D4EDD;
+    text-shadow: 0 0 20px rgba(157,78,221,.5);
+}
+
+.hero p {
+    color: #c2b4ce;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 580px;
+    margin-bottom: 28px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+/* HERO BUTTONS */
+
+.hero .btn {
+    padding: 14px 23px;
+    border-radius: 10px;
+}
+
+.hero .btn.secondary {
+    background: #5C0A14;
+    border-color: #FF1E38;
+}
+
+/* SECTION TITLE */
+
+.section-heading {
+    margin: 40px 0 20px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: #c2b4ce;
+    margin-top: 0;
+}
+
+/* SEARCH */
+
+.search-card {
+    background: #2A0E42;
+    border: 1px solid rgba(157,78,221,.5);
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 35px;
+}
+
+.search-card h2 {
+    margin-top: 0;
+}
+
+.search-row {
+    display: flex;
+    gap: 12px;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 0;
+    background: #0B0910;
+    border: 1px solid #9D4EDD;
+    padding: 14px;
+}
+
+.search-row button {
+    min-width: 115px;
+}
+
+/* PROJECT CARDS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.project-card {
+    background: rgba(42,14,66,.30);
+    border: 1px solid rgba(157,78,221,.35);
+    border-radius: 17px;
+    padding: 24px;
+    transition: .3s ease;
+    min-width: 0;
+}
+
+.project-card:hover {
+    border-color: #9D4EDD;
+    box-shadow: 0 0 22px rgba(157,78,221,.22);
+    transform: translateY(-4px);
+}
+
+.project-card h3 {
+    font-size: 21px;
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+.category-tag {
+    display: inline-block;
+    background: #2A0E42;
+    color: #9D4EDD;
+    border: 1px solid #9D4EDD;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.project-description {
+    color: #c2b4ce;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.project-budget {
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 17px;
+    margin: 18px 0 8px;
+}
+
+.project-client {
+    color: #c2b4ce;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* EMPTY STATE */
+
+.empty-card {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+    border: 1px dashed #9D4EDD;
+    border-radius: 17px;
+    background: rgba(42,14,66,.25);
+}
+
+.empty-card h3 {
+    color: #9D4EDD;
+    font-size: 23px;
+}
+
+/* MOBILE */
+
+@media(max-width: 650px) {
+
+    .home-wrap {
+        padding: 0 15px;
+        margin-top: 20px;
+    }
+
+    .hero {
+        padding: 45px 22px;
+        border-radius: 18px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn {
+        text-align: center;
+    }
+
+    .search-card {
+        padding: 18px;
+    }
+
+    .search-row {
+        flex-direction: column;
+    }
+
+    .search-row button {
+        width: 100%;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+}
+</style>
+
+<div class="home-wrap">
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                WELCOME TO SILONEX
+            </span>
+
+            <h1>
+                Find the right talent.
+                <span>Build great projects.</span>
+            </h1>
 
             <p>
-                Budget:
-                {% if job.budget %}
-                    ₹{{ job.budget }}
-                {% else %}
-                    Negotiable
-                {% endif %}
+                Connect with talented freelancers and discover
+                exciting project opportunities across India.
+                Your next big opportunity starts here.
             </p>
 
-            <p class="muted">
-                Posted by {{ job.client.username }}
-            </p>
+            <div class="hero-actions">
 
-            <a class="btn" href="{% url 'job_detail' job.pk %}">
-                View Project
-            </a>
+                <a class="btn" href="{% url 'register' %}">
+                    Join Silonex
+                </a>
+
+                <a class="btn secondary" href="{% url 'post_job' %}">
+                    Post a Project
+                </a>
+
+            </div>
+
         </div>
-    {% empty %}
-        <div class="card">
-            <h3>No projects found</h3>
-            <p class="muted">
-                New projects will appear here when clients post them.
-            </p>
-        </div>
-    {% endfor %}
+
+    </section>
+
+    <!-- SEARCH SECTION -->
+
+    <section class="search-card">
+
+        <h2>Find Your Next Project</h2>
+
+        <p class="muted">
+            Search projects by title, skills or category.
+        </p>
+
+        <form method="get" action="/">
+
+            <div class="search-row">
+
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ q }}"
+                    placeholder="Search projects, skills or categories..."
+                >
+
+                <button class="btn" type="submit">
+                    Search
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- PROJECT SECTION -->
+
+    <div class="section-heading">
+
+        <h2>Latest Projects</h2>
+
+        <p>
+            Explore the latest opportunities on Silonex.
+        </p>
+
+    </div>
+
+    <div class="projects-grid">
+
+        {% for job in jobs %}
+
+            <div class="project-card">
+
+                <span class="category-tag">
+                    {{ job.category }}
+                </span>
+
+                <h3>{{ job.title }}</h3>
+
+                <p class="project-description">
+                    {{ job.description|truncatewords:30 }}
+                </p>
+
+                <p class="project-budget">
+                    Budget:
+                    {% if job.budget %}
+                        ₹{{ job.budget }}
+                    {% else %}
+                        Negotiable
+                    {% endif %}
+                </p>
+
+                <p class="project-client">
+                    Posted by {{ job.client.username }}
+                </p>
+
+                <a class="btn"
+                   href="{% url 'job_detail' job.pk %}">
+                    View Project →
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-card">
+
+                <h3>No Projects Found</h3>
+
+                <p class="muted">
+                    New projects will appear here when clients
+                    start posting opportunities.
+                </p>
+
+                <a class="btn" href="{% url 'register' %}">
+                    Join Silonex
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
 
 </div>
+
 {% endblock %}
