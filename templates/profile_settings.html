@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile | Silonex{% endblock %}
+
+{% block content %}
+
+<div class="wrap">
+
+    <div class="card">
+        <h1>Profile Settings</h1>
+        <p class="muted">Manage your Silonex account and professional profile.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <h3>Personal Information</h3>
+
+            <label>Profile Photo URL</label>
+            {{ form.profile_photo }}
+            {{ form.profile_photo.errors }}
+
+            <label>Location</label>
+            {{ form.location }}
+            {{ form.location.errors }}
+
+            <label>About Me</label>
+            {{ form.bio }}
+            {{ form.bio.errors }}
+
+            <h3>Professional Details</h3>
+
+            <label>Skills</label>
+            {{ form.skills }}
+            {{ form.skills.errors }}
+
+            <label>Portfolio Link</label>
+            {{ form.portfolio_link }}
+            {{ form.portfolio_link.errors }}
+
+            <label>GitHub Link</label>
+            {{ form.github_link }}
+            {{ form.github_link.errors }}
+
+            <label>LinkedIn Link</label>
+            {{ form.linkedin_link }}
+            {{ form.linkedin_link.errors }}
+
+            <h3>Account Type</h3>
+
+            <label>Choose Your Role</label>
+            {{ form.role }}
+            {{ form.role.errors }}
+
+            <br><br>
+
+            <button type="submit" class="btn">
+                Save Changes
+            </button>
+
+            <a href="{% url 'dashboard' %}" class="btn secondary">
+                Cancel
+            </a>
+
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}
